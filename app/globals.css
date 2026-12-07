@@ -2485,71 +2485,6 @@ pre,
   border-color: rgba(var(--green-rgb), 0.5);
 }
 
-/* ---------- Pricing v2 ---------- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.chip__count {
-  min-width: 18px;
-  padding: 1px 6px;
-  font-size: 10px;
-  text-align: center;
-  color: var(--muted);
-  background: rgba(var(--fg-rgb), 0.06);
-  border-radius: 999px;
-}
-.chip.is-active .chip__count {
-  color: var(--ink);
-  background: rgba(4, 19, 10, 0.15);
-}
-.ptable thead th.num,
-.ptable td.num {
-  text-align: right;
-}
-.ptable tbody th,
-.ptable td {
-  padding-block: 18px;
-}
-.tag {
-  display: inline-block;
-  margin-bottom: 4px;
-  padding: 1px 7px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--green);
-  border: 1px solid rgba(var(--green-rgb), 0.25);
-  border-radius: 4px;
-}
-.ptable__use {
-  display: block;
-  font-size: 13.5px;
-  color: var(--text);
-}
-.ptable td.ptable__in {
-  color: var(--white);
-}
-.ptable td.ptable__price {
-  font-size: 15px;
-}
-.ptable td.ptable__cached {
-  color: var(--muted);
-}
-.ptable .meter-cell {
-  align-items: flex-end;
-  min-width: 72px;
-}
-.ptable__foot {
-  padding: 12px 20px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--faint);
-}
-
 /* ---------- Steps v2 ---------- */
 .step__card {
   position: relative;
@@ -3289,21 +3224,6 @@ pre,
     width: 34px;
     padding-right: 12px;
   }
-  /* Pricing cards */
-  .ptable td.num,
-  .ptable thead th.num {
-    text-align: left;
-  }
-  .ptable .meter-cell {
-    align-items: flex-start;
-  }
-  .ptable td.ptable__price {
-    grid-column: auto;
-  }
-  .ptable__foot {
-    padding: 4px 2px 0;
-    border-top: 0;
-  }
   /* Steps */
   .step__big {
     font-size: 56px;
@@ -3381,9 +3301,6 @@ pre,
 
 /* Mobile refinements for v2 components */
 @media (max-width: 767px) {
-  .ptable td .tag {
-    align-self: flex-start;
-  }
   .editor__tab {
     padding: 10px 10px;
     font-size: 11px;
@@ -3476,7 +3393,7 @@ pre,
   transform: translate3d(calc(var(--parx) * -28px), calc(var(--pary) * -22px), 0);
   transition: transform 0.7s var(--ease);
 }
-.chip {
+.gpu-pkg {
   display: block;
   width: 100%;
   height: auto;

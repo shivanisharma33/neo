@@ -7,7 +7,7 @@ import { CreditPass } from "./CreditPass";
 function GpuChip() {
   const hbm = [0, 1, 2, 3];
   return (
-    <svg className="chip" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
+    <svg className="gpu-pkg" viewBox="0 0 420 420" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="chip-sub" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#121a13" />
