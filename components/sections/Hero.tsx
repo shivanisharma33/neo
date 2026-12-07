@@ -1,58 +1,62 @@
-import { CONSOLE_SIGNIN, CONSOLE_SIGNUP, HERO_POINTS, SITE_URL } from "@/lib/content";
+import { Fragment } from "react";
+import { CONSOLE_SIGNIN, CONSOLE_SIGNUP } from "@/lib/content";
 import { CreditPass } from "../CreditPass";
-import { Decode } from "../Decode";
-import { ArrowRight, Check } from "../Icons";
+import { ArrowRight } from "../Icons";
+
+/** Headline words animate in one after another (pure CSS, so no flash before hydration). */
+function Words({ text, offset = 0 }: { text: string; offset?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i, all) => (
+        <Fragment key={i}>
+          <span className="hw" style={{ ["--i" as string]: i + offset }}>
+            <span>{w}</span>
+          </span>
+          {i < all.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero__bg" aria-hidden="true">
-        <div className="hero__floor" />
-        <div className="hero__horizon" />
-        <div className="hero__beam hero__beam--1" />
-        <div className="hero__beam hero__beam--2" />
-      </div>
+      <div className="hero__bg" aria-hidden="true" />
 
       <div className="container hero__inner">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--prompt" data-hero>
-            <Decode text="GPU CLOUD + TOKEN FACTORY · NVIDIA BLACKWELL" />
+            NVIDIA Blackwell · GPU Cloud
           </p>
-          <h1 id="hero-title" className="hero__title" data-hero>
-            Build on Blackwell.
-            <span>Start with $500 free.</span>
+          <h1 id="hero-title" className="hero__title">
+            <span className="hero__line">
+              <Words text="Build on Blackwell." />
+            </span>
+            <span className="hero__line hero__line--accent">
+              <Words text="Spend $500. Get $500." offset={3} />
+            </span>
           </h1>
           <p className="hero__lead" data-hero>
-            Sign up in under a minute, verify once, and get $500 in credits: about 125 hours of NVIDIA B200 time on
-            single-tenant infrastructure.
+            Spend $500 on NeoCloudz and we add $500 in credits to your account.
           </p>
-          <ul className="checks" data-hero>
-            {HERO_POINTS.map((p) => (
-              <li key={p}>
-                <span className="checks__icon" aria-hidden="true">
-                  <Check width={13} height={13} />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
+
+          <div className="hero__cta" id="signup" data-hero>
+            <a className="btn btn--primary btn--lg btn--glow" href={CONSOLE_SIGNUP}>
+              Claim the offer
+              <ArrowRight />
+            </a>
+            <a className="btn btn--ghost-line btn--lg" href="#pricing">
+              View pricing
+            </a>
+          </div>
+          <p className="hero__fine" data-hero>
+            Already have an account? <a href={CONSOLE_SIGNIN}>Sign In</a>
+          </p>
         </div>
 
         <div className="hero__side" data-hero-visual>
           <CreditPass />
-          <div className="signup" id="signup">
-            <a className="btn btn--primary btn--lg btn--block btn--glow" href={CONSOLE_SIGNUP}>
-              Create your free account
-              <ArrowRight />
-            </a>
-            <p className="signup__methods">Google, Microsoft or email · takes under a minute</p>
-            <p className="signup__fine">
-              Already have an account? <a href={CONSOLE_SIGNIN}>Sign In</a>
-              <br />
-              One-time identity verification unlocks credits. By signing up you accept the{" "}
-              <a href={`${SITE_URL}/terms-of-service`}>Terms</a> and <a href={`${SITE_URL}/privacy-policy`}>Privacy Policy</a>.
-            </p>
-          </div>
         </div>
       </div>
     </section>

@@ -18,12 +18,26 @@ export function FinalCta() {
         <h2 id="final-title" className="final__title" data-split>
           Your next build <span>starts here.</span>
         </h2>
+        <div className="ticket" data-reveal aria-label="Offer: spend $500, get $500 in credits">
+          <div className="ticket__side">
+            <span>You spend</span>
+            <b>$500</b>
+          </div>
+          <span className="ticket__op" aria-hidden="true">
+            →
+          </span>
+          <div className="ticket__side ticket__side--hi">
+            <span>We add</span>
+            <b>+$500</b>
+          </div>
+          <span className="ticket__total">= $1,000 of Blackwell compute</span>
+        </div>
         <p className="final__lead" data-reveal>
-          $500 in credits. No credit card. Blackwell in under a minute.
+          Blackwell in under a minute, billed per minute, on single-tenant U.S. infrastructure.
         </p>
         <div data-reveal>
           <a className="btn btn--primary btn--xl btn--glow" href={CONSOLE_SIGNUP}>
-            Claim your $500 credits
+            Claim your $500 credit
             <ArrowRight />
           </a>
         </div>

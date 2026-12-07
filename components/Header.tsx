@@ -21,9 +21,9 @@ export function Header() {
       <div className="topbar">
         <a href={CONSOLE_SIGNUP} className="topbar__link">
           <span className="topbar__dot" aria-hidden="true" />
-          <span className="hide-sm">New accounts get&nbsp;</span>
-          <b>$500 in Blackwell credits</b>
-          <span className="hide-sm">&nbsp;· no credit card</span>
+          Spend $500,&nbsp;<b>
+            get $500 in <span className="hide-xs">Blackwell </span>credits
+          </b>
           <ArrowRight width={14} height={14} />
         </a>
       </div>

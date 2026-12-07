@@ -3,25 +3,25 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-/** Holographic "compute pass" that visualises the $500 sign-up credit. */
+/** Holographic "compute match" card: spend $500, get $500 in credits. */
 export function CreditPass() {
   const ref = useRef<HTMLDivElement>(null);
-  const [amount, setAmount] = useState(500);
-  const [hours, setHours] = useState(125);
+  const [credit, setCredit] = useState(500);
+  const [spend, setSpend] = useState(500);
 
-  // Count up on load.
+  // Count up on load: the spend fills first, then the matched credit.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setAmount(0);
-    setHours(0);
+    setCredit(0);
+    setSpend(0);
     const start = performance.now() + 500;
     let raf = 0;
+    const ease = (t: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
     const tick = (now: number) => {
-      const p = Math.max(0, Math.min(1, (now - start) / 1400));
-      const e = 1 - Math.pow(1 - p, 3);
-      setAmount(Math.round(500 * e));
-      setHours(Math.round(125 * e));
-      if (p < 1) raf = requestAnimationFrame(tick);
+      const t = (now - start) / 900;
+      setSpend(Math.round(500 * ease(t)));
+      setCredit(Math.round(500 * ease(t - 0.7)));
+      if (t < 1.7) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -62,13 +62,18 @@ export function CreditPass() {
 
   return (
     <div className="pass-stage">
-      <div className="pass" ref={ref} role="img" aria-label="NeoCloudz compute pass: $500 in free credits, about 125 B200 hours, valid 30 days">
+      <div
+        className="pass"
+        ref={ref}
+        role="img"
+        aria-label="NeoCloudz compute match: spend $500 and get $500 in credits, about 125 extra B200 hours"
+      >
         <div className="pass__sheen" aria-hidden="true" />
         <div className="pass__grid" aria-hidden="true" />
         <div className="pass__top">
           <span className="pass__brand">
             <Image src="/brand/mark.png" alt="" width={28} height={28} />
-            Compute Pass
+            Compute Match
           </span>
           <span className="pass__chip" aria-hidden="true">
             <svg viewBox="0 0 40 30" width="40" height="30">
@@ -81,41 +86,31 @@ export function CreditPass() {
                 </g>
               ))}
             </svg>
-            B200
+            2×
           </span>
         </div>
 
         <div className="pass__amount">
-          <span className="pass__currency">$</span>
-          {amount}
+          <span className="pass__currency">+$</span>
+          {credit}
           <span className="pass__cents">.00</span>
         </div>
-        <p className="pass__label">free credits after verification</p>
+        <p className="pass__label">in credits when you spend $500</p>
 
         <div className="pass__meter">
           <div className="pass__meter-head">
-            <span>NVIDIA B200 time</span>
-            <span>≈{hours} h</span>
+            <span>
+              You spend <b>${spend}</b>
+            </span>
+            <span>
+              We add <b className="txt-green">${credit}</b>
+            </span>
           </div>
-          <div className="pass__bar">
-            <span style={{ width: `${(hours / 125) * 100}%` }} />
+          <div className="pass__bar pass__bar--split">
+            <span className="pass__bar-spend" style={{ width: `${(spend / 1000) * 100}%` }} />
+            <span className="pass__bar-credit" style={{ left: "50%", width: `${(credit / 1000) * 100}%` }} />
           </div>
         </div>
-
-        <dl className="pass__foot">
-          <div>
-            <dt>Valid</dt>
-            <dd>30 days</dd>
-          </div>
-          <div>
-            <dt>Card</dt>
-            <dd>Not required</dd>
-          </div>
-          <div>
-            <dt>Access</dt>
-            <dd>B200 · B300</dd>
-          </div>
-        </dl>
       </div>
       <div className="pass-shadow" aria-hidden="true" />
     </div>

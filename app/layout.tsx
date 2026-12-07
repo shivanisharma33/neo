@@ -4,9 +4,9 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import { SITE_URL, SOCIALS } from "@/lib/content";
 import "./globals.css";
 
-const title = "NeoCloudz · Get $500 in Blackwell credits";
+const title = "NeoCloudz · Spend $500, get $500 in Blackwell credits";
 const description =
-  "Sign up free and get $500 in credits — about 125 hours of NVIDIA B200 time. B200 and B300 in under 60 seconds, billed per minute, plus open models on an OpenAI-compatible API. No credit card.";
+  "Spend $500 on NeoCloudz and get $500 in credits — about 125 more hours of NVIDIA B200 time. B200 and B300 in under 60 seconds, billed per minute, plus open models on an OpenAI-compatible API.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

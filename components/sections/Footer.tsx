@@ -60,6 +60,9 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <div className="footer__wordmark" aria-hidden="true">
+        NeoCloudz
+      </div>
     </footer>
   );
 }

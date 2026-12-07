@@ -8,9 +8,14 @@ TypeScript and GSAP. Brand tokens come from the live neocloudz.com stylesheet.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run dev        # http://localhost:3000  (builds into .next-dev)
+npm run build && npm start   # production (builds into .next)
+npm run clean      # delete both build folders if a build ever gets stuck
 ```
+
+Dev and production use separate output folders (see `next.config.mjs`), so running
+`npm run build` while `npm run dev` is open no longer breaks the dev server with
+"Cannot find module './NNN.js'".
 
 ## Page flow
 

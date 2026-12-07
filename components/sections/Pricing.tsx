@@ -49,6 +49,7 @@ export function Pricing() {
             {FILTERS.map((f) => (
               <button key={f} type="button" aria-pressed={filter === f} className={`chip ${filter === f ? "is-active" : ""}`} onClick={() => setFilter(f)}>
                 {f}
+                <span className="chip__count">{f === "All" ? MODELS.length : MODELS.filter((m) => m.tag === f).length}</span>
               </button>
             ))}
           </div>
@@ -72,10 +73,11 @@ export function Pricing() {
               <tr>
                 <th scope="col">Model</th>
                 <th scope="col">Best for</th>
-                <th scope="col">Context</th>
-                <th scope="col">TTFT</th>
-                <th scope="col">Input / Output</th>
-                <th scope="col">Cached</th>
+                <th scope="col" className="num">Context</th>
+                <th scope="col" className="num">TTFT</th>
+                <th scope="col" className="num">Input</th>
+                <th scope="col" className="num">Output</th>
+                <th scope="col" className="num">Cached</th>
               </tr>
             </thead>
             <tbody>
@@ -85,20 +87,26 @@ export function Pricing() {
                     <span className="ptable__name">{m.name}</span>
                     <span className="ptable__vendor">{m.vendor}</span>
                   </th>
-                  <td data-label="Best for">{m.use}</td>
-                  <td data-label="Context" className="mono">
+                  <td data-label="Best for">
+                    <span className="tag">{m.tag}</span>
+                    <span className="ptable__use">{m.use}</span>
+                  </td>
+                  <td data-label="Context" className="mono num">
                     {m.ctx}
                   </td>
-                  <td data-label="TTFT" className="mono">
+                  <td data-label="TTFT" className="mono num">
                     {m.ttft} ms
                   </td>
-                  <td data-label="Input / Output" className="mono ptable__price">
+                  <td data-label="Input" className="mono num ptable__in">
+                    {usd(m.input)}
+                  </td>
+                  <td data-label="Output" className="mono num ptable__price">
                     <span className="meter-cell">
-                      {usd(m.input)} / {usd(m.output)}
+                      {usd(m.output)}
                       <i style={{ ["--w" as string]: `${(m.output / MAX_OUT) * 100}%` }} aria-hidden="true" />
                     </span>
                   </td>
-                  <td data-label="Cached" className="mono">
+                  <td data-label="Cached" className="mono num ptable__cached">
                     {usd(m.cached)}
                   </td>
                 </tr>
@@ -106,14 +114,17 @@ export function Pricing() {
             </tbody>
           </table>
           {rows.length === 0 && <p className="ptable__empty">No models in this category.</p>}
+          <p className="ptable__foot" aria-live="polite">
+            Showing {rows.length} of {MODELS.length} models · USD per 1M tokens · TTFT = median time to first token
+          </p>
         </div>
 
         <div className="pricing__cta" data-reveal>
           <p>
-            <b>Every account starts with $500 in credits.</b> No credit card to sign up.
+            <b>Spend $500, get $500 in credits.</b> Double your compute on Blackwell.
           </p>
           <a className="btn btn--primary" href={CONSOLE_SIGNUP}>
-            Create free account <ArrowRight />
+            Claim the offer <ArrowRight />
           </a>
         </div>
       </div>

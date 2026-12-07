@@ -1,5 +1,5 @@
 /**
- * Copy and data for the NeoCloudz $500-credit sign-up landing page.
+ * Copy and data for the NeoCloudz "Spend $500, get $500 in credits" landing page.
  * Sources: neocloudz.com and the approved page analysis (Main.dc.html).
  * Do not add metrics, testimonials, prices or claims that are not in those sources.
  */
@@ -48,13 +48,6 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export const HERO_POINTS = [
-  "No credit card to sign up",
-  "B200 and B300 instances in under 60 seconds, billed per minute",
-  "Open models from $0.06 per 1M input tokens",
-  "Single-tenant, zero data retention, U.S. Tier III",
-];
-
 export const STATS = [
   { value: 60, prefix: "<", suffix: " s", label: "B200 provisioning" },
   { text: "Per minute", label: "On-demand billing" },
@@ -86,9 +79,9 @@ export const MODELS: Model[] = [
 ];
 
 export const STEPS = [
-  { meta: "01 · 1 min", title: "Create your account", body: "Sign up with Google, Microsoft or email. No credit card." },
-  { meta: "02 · Once", title: "Verify and get $500", body: "A one-time identity check unlocks your credits." },
-  { meta: "03 · <60 s", title: "Launch or call", body: "Start a B200 instance, or create an API key and point your SDK at Token Factory." },
+  { meta: "01 · 1 min", title: "Create your account", body: "Sign up with Google, Microsoft or email, then launch a B200 in under 60 seconds." },
+  { meta: "02 · Your $500", title: "Spend $500", body: "Run GPUs at published, per-minute prices." },
+  { meta: "03 · +$500", title: "Get $500 in credits", body: "We match your spend with $500 in credits: about 125 more hours of B200 time." },
 ];
 
 export const PILLARS = [
@@ -105,8 +98,8 @@ export const PARTNERS = [
 ];
 
 export const FAQ = [
-  { q: "Do I need a credit card?", a: "No. Sign up free; credits are added after a one-time identity verification." },
-  { q: "What do the $500 credits cover?", a: "About 125 hours of NVIDIA B200 time. Credits expire 30 days after your account is created." },
+  { q: "How does the offer work?", a: "Spend $500 on NeoCloudz and we add $500 in credits to your account: double the compute for the same budget." },
+  { q: "What do the $500 credits cover?", a: "About 125 hours of NVIDIA B200 time at current on-demand pricing." },
   { q: "How am I billed after that?", a: "GPU instances are billed per minute; Token Factory is billed per token at the list prices above." },
   { q: "Do you keep my prompts or data?", a: "No. Token Factory runs with zero data retention on single-tenant hardware in the U.S." },
   { q: "Can I bring my own fine-tune?", a: "Yes. Dedicated endpoints serve custom LoRA adapters and checkpoints." },

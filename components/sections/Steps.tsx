@@ -9,7 +9,9 @@ export function Steps() {
             How it works
           </p>
           <h2 id="steps-title" className="h2" data-split>
-            From sign-up to first job <span>in three steps.</span>
+            From sign-up to first job
+            <br />
+            <span>in three steps.</span>
           </h2>
         </div>
 
@@ -24,6 +26,9 @@ export function Steps() {
                   {i + 1}
                 </span>
                 <div className="step__card" data-spotlight>
+                  <span className="step__big" aria-hidden="true">
+                    0{i + 1}
+                  </span>
                   <p className="step__meta">{s.meta}</p>
                   <h3 className="step__title">{s.title}</h3>
                   <p className="step__body">{s.body}</p>

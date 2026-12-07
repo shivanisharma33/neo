@@ -18,11 +18,11 @@ export function MobileBar() {
   return (
     <div className={`mbar ${show ? "is-visible" : ""}`} aria-hidden={!show} inert={!show}>
       <p>
-        <b>$500</b> in credits
-        <span>No card needed</span>
+        <b>Spend $500</b>
+        <span>Get $500 in credits</span>
       </p>
       <a className="btn btn--primary" href={CONSOLE_SIGNUP}>
-        Sign up free
+        Sign Up
       </a>
     </div>
   );

@@ -110,6 +110,11 @@ export function Motion() {
         });
       }
 
+      // Elements that run their own CSS animation once they scroll into view.
+      gsap.utils.toArray<HTMLElement>("[data-inview]").forEach((el) => {
+        ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") });
+      });
+
       // Gentle parallax on decorative glows.
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.to(el, { yPercent: 18, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
@@ -119,6 +124,7 @@ export function Motion() {
     // Without scroll animation, show every step as complete.
     mm.add("(prefers-reduced-motion: reduce)", () => {
       document.querySelectorAll("[data-step]").forEach((s) => s.classList.add("is-active"));
+      document.querySelectorAll("[data-inview]").forEach((s) => s.classList.add("is-in"));
     });
 
     // Cursor spotlight on cards: one delegated listener, cards read --mx/--my in CSS.
