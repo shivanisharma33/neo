@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { CONSOLE_SIGNIN, CONSOLE_SIGNUP } from "@/lib/content";
-import { CreditPass } from "../CreditPass";
+import { HeroVisual } from "../HeroVisual";
 import { ArrowRight } from "../Icons";
 
 /** Headline words animate in one after another (pure CSS, so no flash before hydration). */
@@ -23,6 +23,7 @@ export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__spot" aria-hidden="true" />
 
       <div className="container hero__inner">
         <div className="hero__copy">
@@ -34,7 +35,13 @@ export function Hero() {
               <Words text="Build on Blackwell." />
             </span>
             <span className="hero__line hero__line--accent">
-              <Words text="Spend $500. Get $500." offset={3} />
+              <Words text="Spend $500." offset={3} />{" "}
+              <span className="hero__mark">
+                <Words text="Get $500." offset={5} />
+                <svg className="hero__underline" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 12 C 70 4, 150 4, 296 10" pathLength={1} />
+                </svg>
+              </span>
             </span>
           </h1>
           <p className="hero__lead" data-hero>
@@ -56,7 +63,7 @@ export function Hero() {
         </div>
 
         <div className="hero__side" data-hero-visual>
-          <CreditPass />
+          <HeroVisual />
         </div>
       </div>
     </section>

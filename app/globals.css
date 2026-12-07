@@ -3396,3 +3396,215 @@ pre,
     padding: 0 9px;
   }
 }
+
+/* ==========================================================================
+   Hero v3: cursor spotlight, underline, GPU package, parallax, live border
+   ========================================================================== */
+
+.hero__spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--green-rgb), 0.09), transparent 60%);
+}
+.hero__spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(var(--green-rgb), 0.38) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, transparent 70%);
+}
+.hero.has-spot .hero__spot {
+  opacity: 1;
+}
+
+/* Hand-drawn underline under "Get $500." */
+.hero__mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero__underline {
+  position: absolute;
+  left: 0;
+  bottom: -0.1em;
+  width: 100%;
+  height: 0.26em;
+  overflow: visible;
+  pointer-events: none;
+}
+.hero__underline path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 8px rgba(var(--green-rgb), 0.6));
+  animation: line-draw 0.9s var(--ease) 1.15s forwards;
+}
+@keyframes line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Visual stack: GPU package behind the floating offer card */
+.hero__side {
+  padding: 0;
+}
+.hv {
+  --parx: 0;
+  --pary: 0;
+  position: relative;
+  padding: 64px 0 56px;
+}
+.hv__chip {
+  position: absolute;
+  z-index: 0;
+  width: 118%;
+  right: -26%;
+  top: -14%;
+  perspective: 1000px;
+  pointer-events: none;
+  transform: translate3d(calc(var(--parx) * -28px), calc(var(--pary) * -22px), 0);
+  transition: transform 0.7s var(--ease);
+}
+.chip {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotateX(54deg) rotateZ(-36deg);
+  animation: chip-in 1.5s var(--ease) 0.25s both;
+}
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: rotateX(54deg) rotateZ(-36deg) translateY(40px) scale(0.9);
+  }
+}
+.chip__substrate {
+  stroke: rgba(var(--green-rgb), 0.35);
+  stroke-width: 1.5;
+}
+.chip__pins rect {
+  fill: rgba(var(--green-rgb), 0.25);
+}
+.chip__hbm {
+  fill: #0f1811;
+  stroke: rgba(var(--green-rgb), 0.45);
+}
+.chip__dies rect {
+  stroke: rgba(var(--green-rgb), 0.45);
+  stroke-width: 1;
+}
+.chip__bridge {
+  fill: rgba(var(--green-rgb), 0.6);
+  filter: drop-shadow(0 0 6px rgba(var(--green-rgb), 0.9));
+  animation: bridge 3.6s ease-in-out 2.4s infinite;
+}
+@keyframes bridge {
+  50% {
+    fill: rgba(var(--green-rgb), 0.95);
+  }
+}
+.chip__trace {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgba(var(--green-rgb), 0.8));
+  animation: line-draw 0.9s var(--ease) forwards;
+  animation-delay: calc(1.2s + var(--i) * 0.08s);
+}
+.chip__label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  fill: rgba(var(--green-rgb), 0.75);
+}
+.hv__card {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-lg);
+  transform: translate3d(calc(var(--parx) * 14px), calc(var(--pary) * 12px), 0);
+  transition: transform 0.7s var(--ease);
+}
+.hv__card .pass {
+  box-shadow:
+    0 0 0 6px rgba(var(--green-rgb), 0.04),
+    0 50px 100px -30px rgba(0, 0, 0, 0.95),
+    0 0 90px -20px rgba(var(--green-rgb), 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Light travelling around the card border */
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.hv__border {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: calc(var(--radius-lg) + 1px);
+  background: conic-gradient(from var(--ang), transparent 0deg 250deg, rgba(var(--green-rgb), 0.95) 300deg, transparent 340deg);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: border-spin 6s linear infinite;
+}
+@keyframes border-spin {
+  to {
+    --ang: 360deg;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hv {
+    padding: 48px 0 32px;
+  }
+  .hv__chip {
+    width: 100%;
+    right: -18%;
+    top: -10%;
+  }
+}
+@media (max-width: 767px) {
+  .hv {
+    padding: 40px 0 16px;
+  }
+  .hv__chip {
+    width: 92%;
+    right: -22%;
+    top: -8%;
+    opacity: 0.75;
+  }
+  .hero__underline path {
+    stroke-width: 4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__underline path,
+  .chip__trace {
+    stroke-dashoffset: 0;
+  }
+  .hv__border {
+    animation: none;
+  }
+}
