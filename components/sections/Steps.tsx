@@ -8,7 +8,7 @@ export function Steps() {
           <p className="eyebrow eyebrow--prompt" data-reveal>
             How it works
           </p>
-          <h2 id="steps-title" className="h2" data-split>
+          <h2 id="steps-title" className="h2" data-reveal>
             From sign-up to first job
             <br />
             <span>in three steps.</span>
@@ -25,7 +25,7 @@ export function Steps() {
                 <span className="step__node" aria-hidden="true">
                   {i + 1}
                 </span>
-                <div className="step__card" data-spotlight>
+                <div className="step__card">
                   <span className="step__big" aria-hidden="true">
                     0{i + 1}
                   </span>

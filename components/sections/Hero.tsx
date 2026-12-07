@@ -45,16 +45,17 @@ export function Hero() {
             </span>
           </h1>
           <p className="hero__lead" data-hero>
-            Spend $500 on NeoCloudz and we add $500 in credits to your account.
+            NVIDIA Blackwell GPUs and managed AI inference on one platform. Spend $500 on NeoCloudz and we add $500
+            in credits to your account.
           </p>
 
           <div className="hero__cta" id="signup" data-hero>
             <a className="btn btn--primary btn--lg btn--glow" href={CONSOLE_SIGNUP}>
-              Claim the offer
+              Get started
               <ArrowRight />
             </a>
-            <a className="btn btn--ghost-line btn--lg" href="#pricing">
-              View pricing
+            <a className="btn btn--ghost-line btn--lg" href="#models">
+              Explore models
             </a>
           </div>
           <p className="hero__fine" data-hero>
