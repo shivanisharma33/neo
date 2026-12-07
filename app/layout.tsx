@@ -1,0 +1,60 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import { SITE_URL, SOCIALS } from "@/lib/content";
+import "./globals.css";
+
+const title = "NeoCloudz · Get $500 in Blackwell credits";
+const description =
+  "Sign up free and get $500 in credits — about 125 hours of NVIDIA B200 time. B200 and B300 in under 60 seconds, billed per minute, plus open models on an OpenAI-compatible API. No credit card.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "NeoCloudz",
+    title,
+    description,
+    images: [{ url: "/brand/neocloudz-logo.png", width: 640, height: 131, alt: "NeoCloudz" }],
+  },
+  twitter: { card: "summary_large_image", site: "@Neocloudz", title, description },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0f0a",
+  colorScheme: "dark",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "NeoCloudz",
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/neocloudz-logo.png`,
+  description,
+  email: "hello@neocloudz.com",
+  sameAs: SOCIALS.map((s) => s.href),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        {children}
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </body>
+    </html>
+  );
+}
